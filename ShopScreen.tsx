@@ -1,5 +1,5 @@
 
-import React from 'react';
+import React, { useState } from 'react';
 import {
   View,
   Text,
@@ -7,6 +7,7 @@ import {
   Pressable,
   StyleSheet,
   Alert,
+  TextInput,
 } from 'react-native';
 
 import { useCart, Product } from './CartContext';
@@ -21,6 +22,11 @@ const products: Product[] = [
 
 export default function ShopScreen() {
   const { addToCart, isLoading } = useCart();
+  const [searchQuery, setSearchQuery] = useState('');
+
+  const filteredProducts = products.filter((product) =>
+  product.name.toLowerCase().includes(searchQuery.toLowerCase())
+);
 
   const handleAddToCart = (product: Product) => {
     addToCart(product);
@@ -33,13 +39,19 @@ export default function ShopScreen() {
       <Text style={styles.subtitle}>
         Choose your favorite products.
       </Text>
+        <TextInput
+  style={styles.searchInput}
+  placeholder="Search products..."
+  value={searchQuery}
+  onChangeText={setSearchQuery}
+/>
 
       {isLoading && (
         <Text style={styles.loading}>Updating cart...</Text>
       )}
 
       <FlatList
-        data={products}
+        data={filteredProducts}
         keyExtractor={(item) => item.id.toString()}
         renderItem={({ item }) => (
           <View style={styles.productCard}>
@@ -114,4 +126,13 @@ const styles = StyleSheet.create({
     color: '#FFFFFF',
     fontWeight: 'bold',
   },
+  searchInput: {
+  backgroundColor: '#FFFFFF',
+  padding: 12,
+  borderRadius: 10,
+  borderWidth: 1,
+  borderColor: '#CBD5E1',
+  marginBottom: 15,
+  fontSize: 16,
+},
 });
