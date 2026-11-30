@@ -1,0 +1,117 @@
+
+import React from 'react';
+import {
+  View,
+  Text,
+  FlatList,
+  Pressable,
+  StyleSheet,
+  Alert,
+} from 'react-native';
+
+import { useCart, Product } from './CartContext';
+
+const products: Product[] = [
+  { id: 1, name: 'T-Shirt', price: 250 },
+  { id: 2, name: 'Jeans', price: 500 },
+  { id: 3, name: 'Sneakers', price: 1200 },
+  { id: 4, name: 'Backpack', price: 650 },
+  { id: 5, name: 'Cap', price: 150 },
+];
+
+export default function ShopScreen() {
+  const { addToCart, isLoading } = useCart();
+
+  const handleAddToCart = (product: Product) => {
+    addToCart(product);
+    Alert.alert('Success', `${product.name} added to cart!`);
+  };
+
+  return (
+    <View style={styles.container}>
+      <Text style={styles.heading}>Welcome to Our Shop</Text>
+      <Text style={styles.subtitle}>
+        Choose your favorite products.
+      </Text>
+
+      {isLoading && (
+        <Text style={styles.loading}>Updating cart...</Text>
+      )}
+
+      <FlatList
+        data={products}
+        keyExtractor={(item) => item.id.toString()}
+        renderItem={({ item }) => (
+          <View style={styles.productCard}>
+            <View>
+              <Text style={styles.productName}>{item.name}</Text>
+              <Text style={styles.price}>
+                ₱{item.price.toLocaleString()}
+              </Text>
+            </View>
+
+            <Pressable
+              style={styles.addButton}
+              onPress={() => handleAddToCart(item)}
+              disabled={isLoading}
+            >
+              <Text style={styles.buttonText}>Add to Cart</Text>
+            </Pressable>
+          </View>
+        )}
+      />
+    </View>
+  );
+}
+
+const styles = StyleSheet.create({
+  container: {
+    flex: 1,
+    backgroundColor: '#F5F7FB',
+    padding: 20,
+  },
+  heading: {
+    fontSize: 26,
+    fontWeight: 'bold',
+    color: '#1E293B',
+    marginTop: 20,
+  },
+  subtitle: {
+    fontSize: 15,
+    color: '#64748B',
+    marginBottom: 20,
+  },
+  loading: {
+    color: '#2563EB',
+    fontWeight: 'bold',
+    marginBottom: 10,
+  },
+  productCard: {
+    backgroundColor: '#FFFFFF',
+    padding: 18,
+    borderRadius: 12,
+    marginBottom: 12,
+    flexDirection: 'row',
+    justifyContent: 'space-between',
+    alignItems: 'center',
+  },
+  productName: {
+    fontSize: 17,
+    fontWeight: 'bold',
+    color: '#1E293B',
+  },
+  price: {
+    fontSize: 15,
+    color: '#64748B',
+    marginTop: 5,
+  },
+  addButton: {
+    backgroundColor: '#2563EB',
+    padding: 12,
+    borderRadius: 8,
+  },
+  buttonText: {
+    color: '#FFFFFF',
+    fontWeight: 'bold',
+  },
+});
