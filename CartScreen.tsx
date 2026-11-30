@@ -23,23 +23,26 @@ export default function CartScreen() {
     (total, item) => total + item.price * item.quantity,
     0
   );
+
+  // Confirm before removing a product
   const confirmRemove = (id: number, name: string) => {
-  Alert.alert(
-    'Remove Product',
-    `Are you sure you want to remove ${name} from your cart?`,
-    [
-      {
-        text: 'Cancel',
-        style: 'cancel',
-      },
-      {
-        text: 'Remove',
-        style: 'destructive',
-        onPress: () => removeFromCart(id),
-      },
-    ]
-  );
-};
+    Alert.alert(
+      'Remove Product',
+      `Are you sure you want to remove ${name} from your cart?`,
+      [
+        {
+          text: 'Cancel',
+          style: 'cancel',
+        },
+        {
+          text: 'Remove',
+          style: 'destructive',
+          onPress: () => removeFromCart(id),
+        },
+      ]
+    );
+  };
+
   return (
     <View style={styles.container}>
       <Text style={styles.heading}>My Shopping Cart</Text>
@@ -49,9 +52,16 @@ export default function CartScreen() {
       )}
 
       {cart.length === 0 ? (
-        <Text style={styles.emptyText}>
-          Your cart is empty. Visit the Shop tab to add products!
-        </Text>
+        <View style={styles.emptyContainer}>
+          <Text style={styles.emptyIcon}>🛒</Text>
+          <Text style={styles.emptyTitle}>Your Cart is Empty</Text>
+          <Text style={styles.emptyText}>
+            You haven't added any products yet.
+          </Text>
+          <Text style={styles.emptyHint}>
+            Visit the Shop tab to start shopping!
+          </Text>
+        </View>
       ) : (
         <>
           <FlatList
@@ -93,7 +103,7 @@ export default function CartScreen() {
 
                 <Pressable
                   style={styles.removeButton}
-                  onPress={() => removeFromCart(item.id)}
+                  onPress={() => confirmRemove(item.id, item.name)}
                   disabled={isLoading}
                 >
                   <Text style={styles.buttonText}>Remove</Text>
@@ -132,11 +142,33 @@ const styles = StyleSheet.create({
     fontWeight: 'bold',
     marginBottom: 10,
   },
+  emptyContainer: {
+    flex: 1,
+    justifyContent: 'center',
+    alignItems: 'center',
+    paddingHorizontal: 20,
+  },
+  emptyIcon: {
+    fontSize: 60,
+    marginBottom: 15,
+  },
+  emptyTitle: {
+    fontSize: 22,
+    fontWeight: 'bold',
+    color: '#1E293B',
+    marginBottom: 8,
+  },
   emptyText: {
     textAlign: 'center',
     color: '#64748B',
-    marginTop: 40,
+    marginTop: 10,
     fontSize: 16,
+  },
+  emptyHint: {
+    fontSize: 14,
+    color: '#2563EB',
+    marginTop: 8,
+    textAlign: 'center',
   },
   cartItem: {
     backgroundColor: '#FFFFFF',
