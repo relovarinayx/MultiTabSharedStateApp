@@ -20,6 +20,8 @@ interface CartContextType {
   cart: CartItem[];
   addToCart: (product: Product) => void;
   removeFromCart: (id: number) => void;
+  increaseQuantity: (id: number) => void;
+  decreaseQuantity: (id: number) => void;
   isLoading: boolean;
 }
 
@@ -71,13 +73,42 @@ export const CartProvider = ({
     }, 1000);
   };
 
-  return (
-    <CartContext.Provider
-      value={{ cart, addToCart, removeFromCart, isLoading }}
-    >
-      {children}
-    </CartContext.Provider>
+  const increaseQuantity = (id: number) => {
+  setCart((previousCart) =>
+    previousCart.map((item) =>
+      item.id === id
+        ? { ...item, quantity: item.quantity + 1 }
+        : item
+    )
   );
+};
+
+const decreaseQuantity = (id: number) => {
+  setCart((previousCart) =>
+    previousCart
+      .map((item) =>
+        item.id === id
+          ? { ...item, quantity: item.quantity - 1 }
+          : item
+      )
+      .filter((item) => item.quantity > 0)
+  );
+};
+
+ return (
+  <CartContext.Provider
+    value={{
+      cart,
+      addToCart,
+      removeFromCart,
+      increaseQuantity,
+      decreaseQuantity,
+      isLoading,
+    }}
+  >
+    {children}
+  </CartContext.Provider>
+);
 };
 
 export const useCart = () => {

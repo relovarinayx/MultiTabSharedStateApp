@@ -11,12 +11,18 @@ import {
 import { useCart } from './CartContext';
 
 export default function CartScreen() {
-  const { cart, removeFromCart, isLoading } = useCart();
+  const {
+    cart,
+    removeFromCart,
+    increaseQuantity,
+    decreaseQuantity,
+    isLoading,
+  } = useCart();
 
   const totalPrice = cart.reduce(
-  (total, item) => total + item.price * item.quantity,
-  0
-);
+    (total, item) => total + item.price * item.quantity,
+    0
+  );
 
   return (
     <View style={styles.container}>
@@ -34,18 +40,39 @@ export default function CartScreen() {
         <>
           <FlatList
             data={cart}
-            keyExtractor={(item, index) =>
-              `${item.id}-${index}`
-            }
+            keyExtractor={(item) => item.id.toString()}
             renderItem={({ item }) => (
               <View style={styles.cartItem}>
-                <View>
+                <View style={styles.productInfo}>
                   <Text style={styles.productName}>
                     {item.name}
                   </Text>
+
                   <Text style={styles.price}>
-  ₱{item.price.toLocaleString()} x {item.quantity}
-</Text>
+                    ₱{item.price.toLocaleString()} x {item.quantity}
+                  </Text>
+
+                  <View style={styles.quantityContainer}>
+                    <Pressable
+                      style={styles.quantityButton}
+                      onPress={() => decreaseQuantity(item.id)}
+                      disabled={isLoading}
+                    >
+                      <Text style={styles.quantityButtonText}>-</Text>
+                    </Pressable>
+
+                    <Text style={styles.quantityText}>
+                      {item.quantity}
+                    </Text>
+
+                    <Pressable
+                      style={styles.quantityButton}
+                      onPress={() => increaseQuantity(item.id)}
+                      disabled={isLoading}
+                    >
+                      <Text style={styles.quantityButtonText}>+</Text>
+                    </Pressable>
+                  </View>
                 </View>
 
                 <Pressable
@@ -104,6 +131,9 @@ const styles = StyleSheet.create({
     justifyContent: 'space-between',
     alignItems: 'center',
   },
+  productInfo: {
+    flex: 1,
+  },
   productName: {
     fontSize: 17,
     fontWeight: 'bold',
@@ -118,6 +148,7 @@ const styles = StyleSheet.create({
     backgroundColor: '#DC2626',
     padding: 10,
     borderRadius: 8,
+    marginLeft: 10,
   },
   buttonText: {
     color: '#FFFFFF',
@@ -139,5 +170,29 @@ const styles = StyleSheet.create({
     fontSize: 20,
     fontWeight: 'bold',
     color: '#2563EB',
+  },
+  quantityContainer: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    marginTop: 10,
+    gap: 12,
+  },
+  quantityButton: {
+    backgroundColor: '#2563EB',
+    width: 30,
+    height: 30,
+    borderRadius: 6,
+    justifyContent: 'center',
+    alignItems: 'center',
+  },
+  quantityButtonText: {
+    color: '#FFFFFF',
+    fontSize: 20,
+    fontWeight: 'bold',
+  },
+  quantityText: {
+    fontSize: 16,
+    fontWeight: 'bold',
+    color: '#1E293B',
   },
 });
