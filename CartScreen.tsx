@@ -1,11 +1,11 @@
 
-import React from 'react';
 import {
   View,
   Text,
   FlatList,
   Pressable,
   StyleSheet,
+  Alert,
 } from 'react-native';
 
 import { useCart } from './CartContext';
@@ -23,7 +23,23 @@ export default function CartScreen() {
     (total, item) => total + item.price * item.quantity,
     0
   );
-
+  const confirmRemove = (id: number, name: string) => {
+  Alert.alert(
+    'Remove Product',
+    `Are you sure you want to remove ${name} from your cart?`,
+    [
+      {
+        text: 'Cancel',
+        style: 'cancel',
+      },
+      {
+        text: 'Remove',
+        style: 'destructive',
+        onPress: () => removeFromCart(id),
+      },
+    ]
+  );
+};
   return (
     <View style={styles.container}>
       <Text style={styles.heading}>My Shopping Cart</Text>
