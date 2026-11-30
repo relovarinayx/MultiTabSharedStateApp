@@ -12,8 +12,12 @@ export interface Product {
   price: number;
 }
 
+export interface CartItem extends Product {
+  quantity: number;
+}
+
 interface CartContextType {
-  cart: Product[];
+  cart: CartItem[];
   addToCart: (product: Product) => void;
   removeFromCart: (id: number) => void;
   isLoading: boolean;
@@ -28,14 +32,29 @@ export const CartProvider = ({
 }: {
   children: ReactNode;
 }) => {
-  const [cart, setCart] = useState<Product[]>([]);
+  const [cart, setCart] = useState<CartItem[]>([]);
   const [isLoading, setIsLoading] = useState(false);
 
   const addToCart = (product: Product) => {
     setIsLoading(true);
 
     setTimeout(() => {
-      setCart((previousCart) => [...previousCart, product]);
+      setCart((previousCart) => {
+        const existingProduct = previousCart.find(
+          (item) => item.id === product.id
+        );
+
+        if (existingProduct) {
+          return previousCart.map((item) =>
+            item.id === product.id
+              ? { ...item, quantity: item.quantity + 1 }
+              : item
+          );
+        }
+
+        return [...previousCart, { ...product, quantity: 1 }];
+      });
+
       setIsLoading(false);
     }, 1000);
   };
@@ -47,6 +66,7 @@ export const CartProvider = ({
       setCart((previousCart) =>
         previousCart.filter((item) => item.id !== id)
       );
+
       setIsLoading(false);
     }, 1000);
   };

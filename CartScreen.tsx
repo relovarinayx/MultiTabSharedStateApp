@@ -14,9 +14,9 @@ export default function CartScreen() {
   const { cart, removeFromCart, isLoading } = useCart();
 
   const totalPrice = cart.reduce(
-    (total, item) => total + item.price,
-    0
-  );
+  (total, item) => total + item.price * item.quantity,
+  0
+);
 
   return (
     <View style={styles.container}>
@@ -44,8 +44,8 @@ export default function CartScreen() {
                     {item.name}
                   </Text>
                   <Text style={styles.price}>
-                    ₱{item.price.toLocaleString()}
-                  </Text>
+  ₱{item.price.toLocaleString()} x {item.quantity}
+</Text>
                 </View>
 
                 <Pressable
