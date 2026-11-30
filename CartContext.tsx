@@ -22,6 +22,7 @@ interface CartContextType {
   removeFromCart: (id: number) => void;
   increaseQuantity: (id: number) => void;
   decreaseQuantity: (id: number) => void;
+  clearCart: () => void;
   isLoading: boolean;
 }
 
@@ -62,17 +63,25 @@ export const CartProvider = ({
   };
 
   const removeFromCart = (id: number) => {
-    setIsLoading(true);
+  setIsLoading(true);
 
-    setTimeout(() => {
-      setCart((previousCart) =>
-        previousCart.filter((item) => item.id !== id)
-      );
+  setTimeout(() => {
+    setCart((previousCart) =>
+      previousCart.filter((item) => item.id !== id)
+    );
 
-      setIsLoading(false);
-    }, 1000);
-  };
+    setIsLoading(false);
+  }, 1000);
+};
 
+const clearCart = () => {
+  setIsLoading(true);
+
+  setTimeout(() => {
+    setCart([]);
+    setIsLoading(false);
+  }, 1000);
+};
   const increaseQuantity = (id: number) => {
   setCart((previousCart) =>
     previousCart.map((item) =>
@@ -97,17 +106,18 @@ const decreaseQuantity = (id: number) => {
 
  return (
   <CartContext.Provider
-    value={{
-      cart,
-      addToCart,
-      removeFromCart,
-      increaseQuantity,
-      decreaseQuantity,
-      isLoading,
-    }}
-  >
-    {children}
-  </CartContext.Provider>
+  value={{
+    cart,
+    addToCart,
+    removeFromCart,
+    increaseQuantity,
+    decreaseQuantity,
+    clearCart,
+    isLoading,
+  }}
+>
+  {children}
+</CartContext.Provider>
 );
 };
 

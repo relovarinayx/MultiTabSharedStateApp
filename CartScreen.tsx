@@ -12,13 +12,13 @@ import { useCart } from './CartContext';
 
 export default function CartScreen() {
   const {
-    cart,
-    removeFromCart,
-    increaseQuantity,
-    decreaseQuantity,
-    isLoading,
-  } = useCart();
-  
+  cart,
+  removeFromCart,
+  increaseQuantity,
+  decreaseQuantity,
+  clearCart,
+  isLoading,
+} = useCart();
 
   const totalItems = cart.reduce(
   (total, item) => total + item.quantity,
@@ -42,11 +42,29 @@ export default function CartScreen() {
         {
           text: 'Remove',
           style: 'destructive',
-          onPress: () => removeFromCart(id),
-        },
+          onPress: () => removeFromCart(id)  
+        }
+        
       ]
     );
   };
+  const confirmClearCart = () => {
+  Alert.alert(
+    'Clear Cart',
+    'Are you sure you want to remove all products from your cart?',
+    [
+      {
+        text: 'Cancel',
+        style: 'cancel',
+      },
+      {
+        text: 'Clear All',
+        style: 'destructive',
+        onPress: clearCart,
+      },
+    ]
+  );
+};
 
   return (
     <View style={styles.container}>
@@ -118,11 +136,21 @@ export default function CartScreen() {
           />
 
           <View style={styles.totalContainer}>
-            <Text style={styles.totalLabel}>Total:</Text>
-            <Text style={styles.totalPrice}>
-              ₱{totalPrice.toLocaleString()}
-            </Text>
-          </View>
+  <Text style={styles.totalLabel}>Total:</Text>
+  <Text style={styles.totalPrice}>
+    ₱{totalPrice.toLocaleString()}
+  </Text>
+</View>
+
+<Pressable
+  style={styles.clearCartButton}
+  onPress={confirmClearCart}
+  disabled={isLoading}
+>
+  <Text style={styles.clearCartButtonText}>
+    Clear Cart
+  </Text>
+</Pressable>
         </>
       )}
     </View>
@@ -248,4 +276,17 @@ const styles = StyleSheet.create({
     fontWeight: 'bold',
     color: '#1E293B',
   },
+  clearCartButton: {
+  backgroundColor: '#DC2626',
+  padding: 14,
+  borderRadius: 8,
+  alignItems: 'center',
+  marginTop: 12,
+},
+
+clearCartButtonText: {
+  color: '#FFFFFF',
+  fontSize: 16,
+  fontWeight: 'bold',
+},
 });
