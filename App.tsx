@@ -22,14 +22,36 @@ function MainTabs() {
       <Tab.Navigator
         screenOptions={{
           headerStyle: {
-            backgroundColor: '#2563EB',
+            backgroundColor: '#16A34A',
           },
           headerTintColor: '#FFFFFF',
           headerTitleStyle: {
             fontWeight: 'bold',
           },
-          tabBarActiveTintColor: '#2563EB',
+          headerTitleAlign: 'center',
+
+          tabBarActiveTintColor: '#16A34A',
           tabBarInactiveTintColor: '#64748B',
+
+          tabBarStyle: {
+            backgroundColor: '#FFFFFF',
+            borderTopColor: '#BBF7D0',
+            borderTopWidth: 1,
+            height: 65,
+            paddingBottom: 8,
+            paddingTop: 8,
+          },
+
+          tabBarLabelStyle: {
+            fontWeight: 'bold',
+            fontSize: 13,
+          },
+
+          tabBarBadgeStyle: {
+            backgroundColor: '#16A34A',
+            color: '#FFFFFF',
+            fontWeight: 'bold',
+          },
         }}
       >
         <Tab.Screen
