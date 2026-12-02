@@ -79,14 +79,15 @@ export default function ShopScreen() {
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    backgroundColor: '#F5F7FB',
+    backgroundColor: '#F0FDF4',
     padding: 20,
   },
   heading: {
     fontSize: 26,
     fontWeight: 'bold',
-    color: '#1E293B',
+    color: '#14532D',
     marginTop: 20,
+    marginBottom: 5,
   },
   subtitle: {
     fontSize: 15,
@@ -94,7 +95,7 @@ const styles = StyleSheet.create({
     marginBottom: 20,
   },
   loading: {
-    color: '#2563EB',
+    color: '#16A34A',
     fontWeight: 'bold',
     marginBottom: 10,
   },
@@ -107,10 +108,13 @@ const styles = StyleSheet.create({
     justifyContent: 'space-between',
     alignItems: 'center',
   },
+  productInfo: {
+    flex: 1,
+  },
   productName: {
     fontSize: 17,
     fontWeight: 'bold',
-    color: '#1E293B',
+    color: '#14532D',
   },
   price: {
     fontSize: 15,
@@ -118,7 +122,7 @@ const styles = StyleSheet.create({
     marginTop: 5,
   },
   addButton: {
-    backgroundColor: '#2563EB',
+    backgroundColor: '#16A34A',
     padding: 12,
     borderRadius: 8,
   },
@@ -127,12 +131,19 @@ const styles = StyleSheet.create({
     fontWeight: 'bold',
   },
   searchInput: {
-  backgroundColor: '#FFFFFF',
-  padding: 12,
-  borderRadius: 10,
-  borderWidth: 1,
-  borderColor: '#CBD5E1',
-  marginBottom: 15,
-  fontSize: 16,
-},
+    backgroundColor: '#FFFFFF',
+    padding: 12,
+    borderRadius: 10,
+    borderWidth: 1,
+    borderColor: '#BBF7D0',
+    marginBottom: 15,
+    fontSize: 16,
+    color: '#14532D',
+  },
+  emptyText: {
+    textAlign: 'center',
+    color: '#64748B',
+    fontSize: 16,
+    marginTop: 30,
+  },
 });
