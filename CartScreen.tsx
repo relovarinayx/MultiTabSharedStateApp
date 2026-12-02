@@ -157,21 +157,22 @@ export default function CartScreen() {
   );
 }
 
+
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    backgroundColor: '#F5F7FB',
+    backgroundColor: '#F0FDF4',
     padding: 20,
   },
   heading: {
     fontSize: 26,
     fontWeight: 'bold',
-    color: '#1E293B',
+    color: '#14532D',
     marginTop: 20,
     marginBottom: 20,
   },
   loading: {
-    color: '#2563EB',
+    color: '#16A34A',
     fontWeight: 'bold',
     marginBottom: 10,
   },
@@ -188,7 +189,7 @@ const styles = StyleSheet.create({
   emptyTitle: {
     fontSize: 22,
     fontWeight: 'bold',
-    color: '#1E293B',
+    color: '#14532D',
     marginBottom: 8,
   },
   emptyText: {
@@ -199,7 +200,7 @@ const styles = StyleSheet.create({
   },
   emptyHint: {
     fontSize: 14,
-    color: '#2563EB',
+    color: '#16A34A',
     marginTop: 8,
     textAlign: 'center',
   },
@@ -218,7 +219,7 @@ const styles = StyleSheet.create({
   productName: {
     fontSize: 17,
     fontWeight: 'bold',
-    color: '#1E293B',
+    color: '#14532D',
   },
   price: {
     fontSize: 15,
@@ -226,7 +227,7 @@ const styles = StyleSheet.create({
     marginTop: 5,
   },
   removeButton: {
-    backgroundColor: '#DC2626',
+    backgroundColor: '#16A34A',
     padding: 10,
     borderRadius: 8,
     marginLeft: 10,
@@ -240,17 +241,17 @@ const styles = StyleSheet.create({
     justifyContent: 'space-between',
     paddingVertical: 20,
     borderTopWidth: 1,
-    borderTopColor: '#CBD5E1',
+    borderTopColor: '#BBF7D0',
   },
   totalLabel: {
     fontSize: 20,
     fontWeight: 'bold',
-    color: '#1E293B',
+    color: '#14532D',
   },
   totalPrice: {
     fontSize: 20,
     fontWeight: 'bold',
-    color: '#2563EB',
+    color: '#16A34A',
   },
   quantityContainer: {
     flexDirection: 'row',
@@ -259,7 +260,7 @@ const styles = StyleSheet.create({
     gap: 12,
   },
   quantityButton: {
-    backgroundColor: '#2563EB',
+    backgroundColor: '#16A34A',
     width: 30,
     height: 30,
     borderRadius: 6,
@@ -274,19 +275,18 @@ const styles = StyleSheet.create({
   quantityText: {
     fontSize: 16,
     fontWeight: 'bold',
-    color: '#1E293B',
+    color: '#14532D',
   },
   clearCartButton: {
-  backgroundColor: '#DC2626',
-  padding: 14,
-  borderRadius: 8,
-  alignItems: 'center',
-  marginTop: 12,
-},
-
-clearCartButtonText: {
-  color: '#FFFFFF',
-  fontSize: 16,
-  fontWeight: 'bold',
-},
+    backgroundColor: '#15803D',
+    padding: 14,
+    borderRadius: 8,
+    alignItems: 'center',
+    marginTop: 12,
+  },
+  clearCartButtonText: {
+    color: '#FFFFFF',
+    fontSize: 16,
+    fontWeight: 'bold',
+  },
 });
